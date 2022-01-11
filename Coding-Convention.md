@@ -1,10 +1,10 @@
-
+# **➡️ Coding Convention**
 [Spark_Android_Coding Convention](https://jealous-supernova-274.notion.site/344e16986e9442d8acd890b1d242cbf6?v=158531af60dd42609ea9507d6ccaf764) 을 토대로 작성하였습니다.
 
 사람마다 변수명을 적는 방식이 다르기 때문에 가독성을 높이기 위해서  Kotlin 언어공식 코딩 컨벤션을 따랐다.
 [링크 참조](https://jealous-supernova-274.notion.site/344e16986e9442d8acd890b1d242cbf6?v=158531af60dd42609ea9507d6ccaf764)
 
-# **➡️ 네이밍**
+# **➡️ 코드 관련**
 
 ## **✅ function**
 
@@ -13,7 +13,19 @@
 ```kotlin
 fun sparkFunction()
 ```
+## **✅ function name**
 
+- **Screaming Snake Case** 사용
+- 초기화 => init~~~
+- 갱신 => update~~~
+- 삭제 => remove~~~
+- 통신 => get, delete, put, post 이름에 따라서 함수명
+ex) getUserList(), postUser(), putProfile(),...
+```kotlin
+set[ItemName]ClickListener()
+set[AdapterName]Adapter()
+set[ValueName]Oberseve()
+```
 ## **✅ variable**
 
 - **Lower Camel Case** 사용
@@ -39,6 +51,10 @@ interface SparkInterface
 ```kotlin
 const val SPARK_VALUE
 ```
+
+
+# **➡️ UI 관련**
+
 ## **✅ xml file name**
 
 - **Snake Case** 사용
@@ -77,7 +93,7 @@ tv(view)_main(where)_nickname(what)
 
 ```
 ## **✅ drawable file name**
-**중복 생성을 방지하기 위하여 목적과 형태를 명확하게 표현**
+- **중복 생성을 방지하기 위하여 목적과 형태를 명확하게 표현**
 ```
 **from Zeplin, Figma**
 * Button 아이콘 => Ic_[where]_[what]
@@ -112,64 +128,19 @@ tv(view)_main(where)_nickname(what)
 ```
 ## **✅colors.xml**
 - **비슷한 계열의 색상일 경우 컬러코드를 보고 찾아서 쓸 수 있게끔 컬러 색상과 함께 코드를 명시했음**
-- **Snake Case / Lower Camel Case / Upper Camel Case** 사용
-```kotlin
+- **Snake Case / Lower Camel Case / Upper Camel Case** 사용 
+- **디자이너가 정해준 컬러 이름으로 ㄱㄱ**
 
+## **✅strings.xml**
+- **중복 생성을 방지하기 위하여 목적과 형태를 명확하게 표현**
+- **Snake Case** 사용
+```
+[where]_[what]
 ```
 
-### **@IBAction**
-
+## **✅styles.xml**
+- **중복 생성을 방지하기 위하여 목적과 형태를 명확하게 표현**
+- **Snake Case** 사용 
 ```
-- 동사원형 + 목적어 ex) touchBackButton
-```
-
-### **뷰 전환**
-
-```
-- pop, push, present, dismiss
-- 동사 + To + 목적지 뷰 (다음에 보일 뷰)
-- dismiss는 dismiss + 현재 뷰
-```
-
-### **register**
-
-```
-- register + 목적어 ex) registerXib
-```
-
-### **서버통신**
-
-```
-- 서비스함수명 + WithAPI ex) getListWithAPI
-```
-
-### **애니메이션**
-
-```
-- 동사원형 + 목적어 + WithAnimation ex)showButtonsWithAnimation
-```
-
-### **델리게이트**
-
-delegate 메서드는 프로토콜명으로 네임스페이스를 구분
-
-**좋은 예:**
-
-```swift
-protocol UserCellDelegate {
-  func userCellDidSetProfileImage(_ cell: UserCell)
-  func userCell(_ cell: UserCell, didTapFollowButtonWith user: User)
-}
-```
-
-**나쁜 예:**
-
-```swift
-protocol UserCellDelegate {
-  func didSetProfileImage()
-  func followPressed(user: User)
-
-  // `UserCell`이라는 클래스가 존재할 경우 컴파일 에러 발생
-  func UserCell(_ cell: UserCell, didTapFollowButtonWith user: User)
-}
+[where]_[what]
 ```
